@@ -18,6 +18,18 @@ export type Movie = RawMovie & {
 
 const RAW_MOVIES: RawMovie[] = [
   {
+    title: "Girl without an Address",
+    year: 1958,
+    genres: ["Romance", "Comedy"],
+    runtime: "1h 29m",
+    rating: 3.5,
+    poster: "/posters/address.jpg",
+    backdrop: "/backdrops/address.jpg",
+    description: "The amusing adventures of the young builder Pasha Gusarov began from the moment when he met and fell in love with Katya on the train, who was going to conquer Moscow. Happiness makes a person careless, and the station is just the place where you can lose it. But it is at the station after all kinds of adventures that they meet again and now they will never part.",
+    country: ["USSR"],
+    director: "Eldar Ryazanov"
+  },
+  {
     title: "The Parent Trap",
     year: 1961,
     genres: ["Romance", "Comedy", "Family"],
@@ -40,6 +52,18 @@ const RAW_MOVIES: RawMovie[] = [
     description: "A graduate of the culinary technical school of the cook, Tosya Kislitsyna, a naive and eccentric girl, came to the village lost in the northern forests. She sticks her nose in all affairs, seeks to help everyone. She met Ilya on the day of arrival: the “first guy in the village” fell upon her indignantly, and in the evening, to brighten up an unpleasant meeting, she decided to “make happy” with an invitation to a dance and was refused. Not accustomed to refusals, Ilya argues with Filya that during the week he will fall in love with Tosya…",
     country: ["USSR"],
     director: "Yuri Chulyukin"
+  },
+  {
+    title: "We’ll Live Till Monday",
+    year: 1968,
+    genres: ["Romance", "Drama"],
+    runtime: "1h 46m",
+    rating: 3.9,
+    poster: "/posters/monday.jpg",
+    backdrop: "/backdrops/monday.jpg",
+    description: "A respected history teacher, Ilya Semenovich Melnikov, decides to quit his job due to distressing rumors about a colleague who is in love with him. His final week is disrupted when a student’s controversial essay on happiness sparks a classroom conflict. Melnikov’s intervention in the situation ultimately causes him to reconsider his decision to resign.",
+    country: ["USSR"],
+    director: "Stanislav Rostotsky"
   },
   {
     title: "The Conformist",
@@ -198,6 +222,18 @@ const RAW_MOVIES: RawMovie[] = [
     director: "Sergey Solovyov"
   },
   {
+    title: "Woodpeckers Don’t Get Headaches",
+    year: 1975,
+    genres: ["Drama", "Romance", "Family"],
+    runtime: "1h 19m",
+    rating: 3.9,
+    poster: "/posters/woodpeckers.jpg",
+    backdrop: "/backdrops/woodpeckers.jpg",
+    description: "A young boy grapples with first love and his ambitions as a drummer during an eventful summer holiday.",
+    country: ["USSR"],
+    director: "Dinara Asanova"
+  },
+  {
     title: "Cria!",
     year: 1976,
     genres: ["Drama"],
@@ -294,6 +330,30 @@ const RAW_MOVIES: RawMovie[] = [
     director: "François Truffaut"
   },
   {
+    title: "A Woman That Sings",
+    year: 1979,
+    genres: ["Romance", "Music", "Drama"],
+    runtime: "1h 19m",
+    rating: 3.5,
+    poster: "/posters/pugachova.jpg",
+    backdrop: "/backdrops/pugachova.jpg",
+    description: "A musical melodrama and semi‐biographical portrait of Alla Pugacheva, here named Anna Streltsova, who repeatedly contemplates leaving the stage until she discovers her true style and songs. Along the way she endures a difficult marriage and divorce, embraces motherhood, and ultimately experiences a profound, life-changing love.",
+    country: ["USSR"],
+    director: "Aleksandr Orlov"
+  },
+  {
+    title: "An Unnamed Star",
+    year: 1979,
+    genres: ["Romance", "Comedy", "Drama"],
+    runtime: "2h 20m",
+    rating: 3.6,
+    poster: "/posters/unnamed.jpg",
+    backdrop: "/backdrops/unnamed.jpg",
+    description: "“Stars never leave their orbits”. The poor astronomy teacher got one more demonstration of this law when he met HER. SHE was “from the another world”. SHE was strange and inappropriate in his tiny calm town. Town with slough-like life and citizens who spent all their time gossiping. Once he almost started to believe that the miracle is possible… but “the stars never leave their orbits”",
+    country: ["USSR"],
+    director: "Mikhail Kozakov"
+  },
+  {
     title: "Roadgames",
     year: 1981,
     genres: ["Horror", "Mystery", "Thriller"],
@@ -304,6 +364,18 @@ const RAW_MOVIES: RawMovie[] = [
     description: "A truck driver plays a cat-and-mouse game with a mysterious serial killer in a van who lures young female hitchhiker victims on a desolate Australian highway.",
     country: ["Australia"],
     director: "Richard Franklin"
+  },
+  {
+    title: "Be My Husband",
+    year: 1981,
+    genres: ["Comedy", "Romance"],
+    runtime: "1h 27m",
+    rating: 3.4,
+    poster: "/posters/bemy.jpg",
+    backdrop: "/backdrops/bemy.jpg",
+    description: "Natasha, a woman struggling to find housing in a crowded resort town with her young son. She forces a stranger, Viktor, to pretend to be her husband to secure accommodation that bans children, leading to unexpected romantic developments.",
+    country: ["USSR"],
+    director: "Alla Surikova"
   },
   {
     title: "Could One Imagine?",
@@ -330,6 +402,18 @@ const RAW_MOVIES: RawMovie[] = [
     director: "Alan Parker"
   },
   {
+    title: "Everything’s the Wrong Way",
+    year: 1982,
+    genres: ["Comedy", "Romance", "Family"],
+    runtime: "1h 08m",
+    rating: 4.1,
+    poster: "/posters/naoborot.jpg",
+    backdrop: "/backdrops/naoborot.jpg",
+    description: "A story about a guy and a girl who decided to get married.They want to have their own place and live without parents. They search for apartment to live together because they can’t live without each other, they’re seriously falling in love, but parents are getting tougher to deal with and they forbid her to see him. He comes up with a plan to sneak into her house pretending to be her English girl-teacher named Olga with two long braids and funny voice…",
+    country: ["USSR"],
+    director: "Vitali Fetisov, Vladimir Grammatikov"
+  },
+  {
     title: "Blade Runner",
     year: 1982,
     genres: ["Thriller", "Drama", "Science Fiction"],
@@ -352,6 +436,42 @@ const RAW_MOVIES: RawMovie[] = [
     description: "Corrine Burns retreats far into plans for her band, The Fabulous Stains, after her mother’s death.",
     country: ["USA"],
     director: "Lou Adler"
+  },
+  {
+    title: "The Useless Girl",
+    year: 1982,
+    genres: ["Drama", "Family"],
+    runtime: "1h 34m",
+    rating: 3.6,
+    poster: "/posters/useless.jpg",
+    backdrop: "/backdrops/useless.jpg",
+    description: "A teenage girl considered by everybody as “difficult” is sent to the village to live with her grandfather.",
+    country: ["USSR"],
+    director: "Dinara Asanova"
+  },
+  {
+    title: "The Mechanic Gavrilov’s Beloved Woman",
+    year: 1982,
+    genres: ["Romance", "Comedy"],
+    runtime: "1h 19m",
+    rating: 3.4,
+    poster: "/posters/gavrilov.jpg",
+    backdrop: "/backdrops/gavrilov.jpg",
+    description: "Story of 38-years-old Rita whose fiance didn’t show up at their wedding.",
+    country: ["USSR"],
+    director: "Pyotr Todorovsky"
+  },
+  {
+    title: "The Pokrovsky Gates",
+    year: 1983,
+    genres: ["Drama", "Comedy", "Romance"],
+    runtime: "2h 15m",
+    rating: 3.9,
+    poster: "/posters/gates.jpg",
+    backdrop: "/backdrops/gates.jpg",
+    description: "Stories from the lives of the tenants of the Moscow’s communal apartment: Kostik, who is a college student, lives with his aunt while studying; Arkady Velyurov who is a performing artist; Khobotovs, who are a divorced couple; and Sava, who is Margarita Khobotov’s new fiancé. All these people live in one apartment and their lives constantly touch each other’s.",
+    country: ["USSR"],
+    director: "Mikhail Kozakov"
   },
   {
     title: "Love Streams",
@@ -604,6 +724,18 @@ const RAW_MOVIES: RawMovie[] = [
     description: "The true story of Henry Hill, a half-Irish, half-Sicilian Brooklyn kid who is adopted by neighbourhood gangsters at an early age and climbs the ranks of a Mafia family under the guidance of Jimmy Conway.",
     country: ["USA"],
     director: "Martin Scorsese"
+  },
+  {
+    title: "Adam’s Rib",
+    year: 1990,
+    genres: ["Comedy", "Drama"],
+    runtime: "1h 19m",
+    rating: 3.6,
+    poster: "/posters/adamsrib.jpg",
+    backdrop: "/backdrops/adamsrib.jpg",
+    description: "A tragicomedy about four women of three generations who lives in a tiny Moscow apartment: a sick grandmother constantly requiring attention; a mother, very peculiar woman still hoping to somehow arrange her personal life; and two daughters, each of whom has a lot of problems.",
+    country: ["USSR"],
+    director: "Viacheslav Kryshtofovych"
   },
   {
     title: "The Silence of the Lambs",
@@ -2432,7 +2564,7 @@ const RAW_MOVIES: RawMovie[] = [
   {
     title: "My Favorite Shapes by Julio Torres",
     year: 2019,
-    genres: ["Comedy", "TV Movie"],
+    genres: ["Comedy"],
     runtime: "0h 57m",
     rating: 3.8,
     poster: "/posters/shapes.jpg",
@@ -2468,7 +2600,7 @@ const RAW_MOVIES: RawMovie[] = [
   {
     title: "Pink Skies Ahead",
     year: 2020,
-    genres: ["TV Movie", "Comedy", "Drama"],
+    genres: ["Comedy", "Drama"],
     runtime: "1h 38m",
     rating: 3.3,
     poster: "/posters/ahead.jpg",

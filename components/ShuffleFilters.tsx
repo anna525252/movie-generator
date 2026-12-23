@@ -186,7 +186,7 @@ export default function ShuffleFilters({ onChange, onOpen }: { onChange: (ids: s
                 </button>
                 {total > 0 && (
                     <button type="button" onClick={clear} className="text-zinc-600 hover:text-[#c9a96e] transition">
-                        ✕ t{("clear")}
+                        ✕ {t("clear")}
                     </button>
                 )}
             </div>

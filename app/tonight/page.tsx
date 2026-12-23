@@ -6,7 +6,7 @@ import { useLibrary } from "@/lib/useLibrary";
 import { fmt } from "@/lib/utils";
 import { fullTitle } from "@/lib/titlesRu";
 import Shell from "@/components/Shell";
-import Description from "@/components/Description";
+import MovieCard, { NAMES } from "@/components/MovieCard";
 import { useLang } from "@/lib/useLang";
 import { Poster, Stars } from "@/components/ui";
 
@@ -46,6 +46,7 @@ const ERAS: Record<string, (y: number) => boolean> = {
 };
 
 const RU: Record<string, string> = {
+  ...NAMES,
   "good cry": "поплакать", "rom-com": "ромком", "big romance": "большая любовь", "comedy": "комедия",
   "weird comedy": "странная комедия", "family night": "семейный вечер", "retro action": "ретро-боевик",
   "crime & gangsters": "криминал и гангстеры", "gripping": "не оторваться", "mind-bending": "взрыв мозга",
@@ -56,16 +57,34 @@ const RU: Record<string, string> = {
   mood: "настроение", from: "откуда", when: "когда", films: "фильмов", "total time": "общее время",
   "no limit": "без лимита", "hide watched": "скрыть просмотренные", "pick films": "подобрать фильмы",
   reroll: "ещё раз", "films match": "фильмов подходит", "total runtime": "общая длительность",
-  locked: "закреплён", lock: "закрепить", swap: "заменить", details: "подробнее", close: "закрыть",
-  "Directed by": "Режиссёр", "program builder": "составить программу", Tonight: "Сегодня вечером",
-  Romance: "мелодрама", Comedy: "комедия", Family: "семейный", Drama: "драма",
+  locked: "закреплён", lock: "закрепить", swap: "заменить", details: "подробнее",
+  "program builder": "составить программу", Tonight: "Сегодня вечером",
 };
 
 type T = (s: string) => string;
 
 const toggle = (list: string[], k: string) => (list.includes(k) ? list.filter((x) => x !== k) : [...list, k]);
 const sum = (a: Movie[]) => a.reduce((s, m) => s + m.runtimeMin, 0);
-const hits = (m: Movie, moods: string[]) => moods.filter((k) => MOODS[k][1].split(" ").includes(m.id)).length;
+const LISTED = new Set(Object.values(MOODS).flatMap(([, ids]) => ids.split(" ")));
+
+const AUTO: Record<string, string[]> = {
+  "rom-com": ["Romance", "Comedy"],
+  "big romance": ["Romance", "Drama"],
+  comedy: ["Comedy"],
+  "family night": ["Family"],
+  "crime & gangsters": ["Crime"],
+  gripping: ["Thriller"],
+  scary: ["Horror"],
+  music: ["Music"],
+  animation: ["Animation"],
+};
+
+const hits = (m: Movie, moods: string[]) =>
+  moods.filter((k) =>
+    LISTED.has(m.id)
+      ? MOODS[k][1].split(" ").includes(m.id)
+      : AUTO[k]?.every((g) => m.genres.some((x) => x === g))
+  ).length;
 
 const order = (list: Movie[], moods: string[]) =>
   list
@@ -106,36 +125,12 @@ function Chips({ title, options, value, onChange, t }: { title: string; options:
           <button
             key={k}
             onClick={() => onChange(toggle(value, k))}
-            className={`border px-3 py-2 text-[10px] uppercase tracking-[0.2em] transition active:scale-95 ${
-              value.includes(k) ? "border-[#c9a96e] bg-[#c9a96e]/10 text-[#c9a96e]" : "border-[#2a2a2a] text-zinc-500 hover:text-[#c9a96e]"
-            }`}
+            className={`border px-3 py-2 text-[10px] uppercase tracking-[0.2em] transition active:scale-95 ${value.includes(k) ? "border-[#c9a96e] bg-[#c9a96e]/10 text-[#c9a96e]" : "border-[#2a2a2a] text-zinc-500 hover:text-[#c9a96e]"
+              }`}
           >
             {t(k)}
           </button>
         ))}
-      </div>
-    </div>
-  );
-}
-
-function MovieCard({ m, onClose, t }: { m: Movie; onClose: () => void; t: T }) {
-  return (
-    <div className="fixed inset-0 z-50 flex overflow-y-auto bg-black/90 p-3 sm:p-10" onClick={onClose}>
-      <div
-        className="m-auto flex h-fit w-full max-w-[900px] flex-col gap-6 border border-[#2a2a2a] bg-[#090909] p-5 sm:p-8 md:flex-row"
-        style={m.backdrop ? { backgroundImage: `linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.9)), url(${m.backdrop})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <Poster src={m.poster} alt={m.title} className="max-h-[420px] w-48 self-center md:w-72 md:self-start" />
-        <div className="flex-1">
-          <button onClick={onClose} className="float-right ml-4 text-[11px] uppercase tracking-[0.3em] text-zinc-500 hover:text-[#c9a96e]">✕ {t("close")}</button>
-          <div className="text-[10px] uppercase tracking-[0.3em] text-[#c9a96e]">{m.genres.map(t).join(" / ")}</div>
-          <div className="text-3xl font-black leading-tight">{fullTitle(m)}</div>
-          <div className="mt-2 text-sm text-zinc-400">{m.year} · {m.runtime} · {m.country.join(", ")}</div>
-          <div className="mt-1 text-sm text-zinc-500">{t("Directed by")} <span className="text-zinc-200">{m.director}</span></div>
-          <div className="my-4 flex items-center gap-2"><Stars rating={m.rating} /><span className="text-sm text-zinc-500">{m.rating}/5</span></div>
-          <Description text={m.description} />
-        </div>
       </div>
     </div>
   );
@@ -152,7 +147,7 @@ export default function TonightPage() {
   const [hideSeen, setHideSeen] = useState(true);
   const [result, setResult] = useState<Movie[]>([]);
   const [locked, setLocked] = useState<string[]>([]);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<Movie | null>(null);
   const [tried, setTried] = useState(false);
 
   const t: T = (s) => (ru ? RU[s] ?? s : s);
@@ -246,18 +241,18 @@ export default function TonightPage() {
       <div className="flex flex-col gap-4">
         {result.map((m, i) => (
           <div key={m.id} className={`flex gap-5 border bg-[#0b0a08] p-5 ${locked.includes(m.id) ? "border-[#c9a96e]/70" : "border-[#2a2a2a]"}`}>
-            <button onClick={() => setOpen(m.id)} className="shrink-0 self-start">
+            <button onClick={() => setOpen(m)} className="shrink-0 self-start">
               <Poster src={m.poster} alt={m.title} className="h-36 w-24 transition hover:scale-[1.03] sm:h-44 sm:w-28" />
             </button>
             <div className="min-w-0">
-              <button onClick={() => setOpen(m.id)} className="text-left text-xl font-black leading-tight hover:text-[#c9a96e]">{fullTitle(m)}</button>
+              <button onClick={() => setOpen(m)} className="text-left text-xl font-black leading-tight hover:text-[#c9a96e]">{fullTitle(m)}</button>
               <div className="mt-1 text-xs text-zinc-400">{m.year} · {m.runtime} · {m.director}</div>
               <div className="mt-2 text-[10px] uppercase tracking-[0.2em] text-zinc-500">{m.genres.map(t).join(" / ")}</div>
               <div className="my-3"><Stars rating={m.rating} /></div>
               <div className="flex flex-wrap gap-4 text-[10px] uppercase tracking-[0.2em] text-zinc-500">
                 <button onClick={() => setLocked(toggle(locked, m.id))}>{locked.includes(m.id) ? `● ${t("locked")}` : `○ ${t("lock")}`}</button>
                 <button onClick={() => swap(i)}>↻ {t("swap")}</button>
-                <button onClick={() => setOpen(m.id)}>+ {t("details")}</button>
+                <button onClick={() => setOpen(m)}>+ {t("details")}</button>
               </div>
             </div>
           </div>
@@ -269,9 +264,7 @@ export default function TonightPage() {
           {t("total runtime")} <span className="text-[#c9a96e]">{fmt(sum(result))}</span>
         </div>
       )}
-      {result.filter((m) => m.id === open).map((m) => (
-        <MovieCard key={m.id} m={m} t={t} onClose={() => setOpen(null)} />
-      ))}
+      {open && <MovieCard m={open} onClose={() => setOpen(null)} />}
     </Shell>
   );
 }

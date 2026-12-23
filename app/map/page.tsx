@@ -11,7 +11,7 @@ const COUNTRIES_RU: Record<string, string> = {
   USA: "США", USSR: "СССР", UK: "Великобритания", France: "Франция", Italy: "Италия", Germany: "Германия",
   Spain: "Испания", Denmark: "Дания", Sweden: "Швеция", Greece: "Греция", Hungary: "Венгрия",
   Belgium: "Бельгия", Romania: "Румыния", Poland: "Польша", Japan: "Япония", "South Korea": "Южная Корея",
-  "Hong Kong": "Гонконг", Taiwan: "Тайвань", Iran: "Иран",
+  "Hong Kong": "Гонконг", Taiwan: "Тайвань", Iran: "Иран", Canada: "Канада", Australia: "Австралия", Switzerland: "Швейцария", Luxembourg: "Люксембург", Netherlands: "Нидерланды", Norway: "Норвегия", Argentina: "Аргентина", Ireland: "Ирландия", Finland: "Финляндия", Iceland: "Исландия", Russia: "Россия", Turkey: "Турция", China: "Китай",
 };
 
 const COUNTRIES = Array.from(new Set(MY_MOVIES.flatMap((m) => m.country)))
